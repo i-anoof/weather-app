@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Weather</h1>
+
+        <form id="weather-form">
+            <input type="text" id="city-input" placeholder="Enter a city..." required>
+            <button type="submit">Search</button>
+        </form>
+
+        <p id="status"></p>
+
+        <div id="result" class="hidden">
+            <h2 id="place"></h2>
+            <p class="temp"><span id="temperature"></span>°C</p>
+            <p id="conditions"></p>
+            <p>Wind: <span id="wind"></span> KM/H</p>
+        </div>
+    </main>
+    
+</body>
+</html>
