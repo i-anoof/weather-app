@@ -7,6 +7,8 @@ const placeEl = document.querySelector("#place");
 const tempEl = document.querySelector("#temperature");
 const conditionsEl = document.querySelector("#conditions");
 const windEl = document.querySelector("#wind");
+const feelsLikeEl = document.querySelector("#feels-like")
+const humidityEl = document.querySelector("#humidity");
 
 function describeWeather(code) {
   if (code === 0) return "Clear sky";
@@ -18,6 +20,7 @@ function describeWeather(code) {
   if (code >= 95) return "Thunderstorm";
   return "Unknown";
 }
+
 
 async function getWeather(city) {
   // 1. Turn the city name into coordinates
@@ -32,7 +35,7 @@ async function getWeather(city) {
   const { latitude, longitude, name, country } = geoData.results[0];
 
   // 2. Get the weather for those coordinates
-  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,weather_code`;
+  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,weather_code,apparent_temperature,relative_humidity_2m`;
   const weatherResponse = await fetch(weatherUrl);
 
   if (!weatherResponse.ok) {
@@ -46,6 +49,8 @@ async function getWeather(city) {
     temperature: weatherData.current.temperature_2m,
     wind: weatherData.current.wind_speed_10m,
     conditions: describeWeather(weatherData.current.weather_code),
+    feelsLike: weatherData.current.apparent_temperature,
+    humidity: weatherData.current.relative_humidity_2m
   };
 }
 
@@ -67,6 +72,8 @@ form.addEventListener("submit", async function (event) {
     tempEl.textContent = weather.temperature;
     conditionsEl.textContent = weather.conditions;
     windEl.textContent = weather.wind;
+    feelsLikeEl.textContent = weather.feelsLike;
+    humidityEl.textContent = weather.humidity;
 
     statusText.textContent = "";
     result.classList.remove("hidden");

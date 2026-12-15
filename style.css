@@ -93,6 +93,53 @@ button:hover {
     margin: 8px 0;
 }
 
+.feels-like {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 8px 0;
+}
+
+.humidity {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 8px 0;
+}
+
+.wind {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 8px 0;
+}
+
+#conditions {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 8px 0;
+}
+
+#wind {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 8px 0;
+}
+
+#feels-like {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+#humidity {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 600;
+}
+
 .hidden {
     display: none;
 }
