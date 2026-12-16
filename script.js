@@ -100,7 +100,11 @@ form.addEventListener("submit", async function (event) {
     statusText.textContent = "";
     result.classList.remove("hidden");
   } catch (error) {
-    statusText.textContent = error.message;
+    if (error instanceof TypeError) {
+      statusText.textContent = "Network Error";
+    } else {
+      statusText.textContent = error.message;
+    }
   }
 });
 
