@@ -1,7 +1,22 @@
+let currentUnit = "C";
+let lastWeather = null;
+
+function toFahrenheit(celsius) {
+  return celsius * 9 / 5 + 32
+}
+
+function formatTemp(celsius) {
+  if (currentUnit === "F") {
+    return `${Math.round(toFahrenheit(celsius))} °F`;
+  }
+  return `${Math.round(celsius)} °C`
+}
+
 const form = document.querySelector("#weather-form");
 const cityInput = document.querySelector("#city-input");
 const statusText = document.querySelector("#status");
 const result = document.querySelector("#result");
+const unitToggle = document.querySelector("#unit-toggle");
 
 const placeEl = document.querySelector("#place");
 const tempEl = document.querySelector("#temperature");
@@ -35,7 +50,7 @@ async function getWeather(city) {
   const { latitude, longitude, name, country } = geoData.results[0];
 
   // 2. Get the weather for those coordinates
-  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,weather_code,apparent_temperature,relative_humidity_2m`;
+  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,weather_code,apparent_temperature,relative_humidity_2m#settings`;
   const weatherResponse = await fetch(weatherUrl);
 
   if (!weatherResponse.ok) {
@@ -54,6 +69,19 @@ async function getWeather(city) {
   };
 }
 
+function showWeather() {
+  if (lastWeather === null) {
+    return;
+  }
+    placeEl.textContent = lastWeather.place;
+    tempEl.textContent = formatTemp(lastWeather.temperature);
+    conditionsEl.textContent = lastWeather.conditions;
+    windEl.textContent = lastWeather.wind;
+    feelsLikeEl.textContent = formatTemp(lastWeather.feelsLike);
+    humidityEl.textContent = lastWeather.humidity;
+
+}
+
 form.addEventListener("submit", async function (event) {
   event.preventDefault();
 
@@ -66,14 +94,8 @@ form.addEventListener("submit", async function (event) {
   result.classList.add("hidden");
 
   try {
-    const weather = await getWeather(city);
-
-    placeEl.textContent = weather.place;
-    tempEl.textContent = weather.temperature;
-    conditionsEl.textContent = weather.conditions;
-    windEl.textContent = weather.wind;
-    feelsLikeEl.textContent = weather.feelsLike;
-    humidityEl.textContent = weather.humidity;
+    lastWeather = await getWeather(city);
+    showWeather();
 
     statusText.textContent = "";
     result.classList.remove("hidden");
@@ -81,3 +103,14 @@ form.addEventListener("submit", async function (event) {
     statusText.textContent = error.message;
   }
 });
+
+unitToggle.addEventListener("click", function () {
+  if (currentUnit === "C") {
+    currentUnit = "F";
+    unitToggle.textContent = "Switch to °C"
+  }else{
+    currentUnit = "C";
+    unitToggle.textContent = "Switch to °F";
+  };
+  showWeather();
+})
