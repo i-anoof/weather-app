@@ -82,7 +82,27 @@ function showWeather() {
 
 }
 
-form.addEventListener("submit", async function (event) {
+async function searchCity(city) {
+   statusText.textContent = "Loading...";
+   result.classList.add("hidden");
+
+   try {
+     lastWeather = await getWeather(city);
+     showWeather();
+
+     statusText.textContent = "";
+     result.classList.remove("hidden");
+     localStorage.setItem("lastCity", city);
+   } catch (error) {
+     if (error instanceof TypeError) {
+       statusText.textContent = "Network Error";
+     } else {
+       statusText.textContent = error.message;
+     }
+   }
+}
+
+form.addEventListener("submit", function (event) {
   event.preventDefault();
 
   const city = cityInput.value.trim();
@@ -90,22 +110,7 @@ form.addEventListener("submit", async function (event) {
     return;
   }
 
-  statusText.textContent = "Loading...";
-  result.classList.add("hidden");
-
-  try {
-    lastWeather = await getWeather(city);
-    showWeather();
-
-    statusText.textContent = "";
-    result.classList.remove("hidden");
-  } catch (error) {
-    if (error instanceof TypeError) {
-      statusText.textContent = "Network Error";
-    } else {
-      statusText.textContent = error.message;
-    }
-  }
+  searchCity(city); 
 });
 
 unitToggle.addEventListener("click", function () {
@@ -117,4 +122,12 @@ unitToggle.addEventListener("click", function () {
     unitToggle.textContent = "Switch to °F";
   };
   showWeather();
+  
 })
+
+const lastSearchcity = localStorage.getItem("lastCity");
+
+if (lastSearchcity !== null){
+  cityInput.value = lastSearchcity;
+  searchCity(lastSearchcity);
+}
