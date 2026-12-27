@@ -102,7 +102,7 @@ function showWeather() {
       const dayName = i === 0 ? "Today" : new Date(day.date + "T00:00").toLocaleDateString("en-US", {weekday : "short"});
 
       card.innerHTML = `
-      <h3>${dayName}</h3>
+      <h3 class="forecast-day">${dayName}</h3>
       <p>${day.conditions}</p>
       <p>Temp (Low/High): ${formatTemp(day.tempMin)} / ${formatTemp(day.tempMax)}</p>`;
 

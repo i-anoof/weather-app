@@ -170,6 +170,14 @@ button:hover {
     display: none !important;
 }
 
+.forecast-day {
+    font-family: 'Oswald', sans-serif;
+    border-bottom: 2px dotted #7F1D1D;
+    padding-bottom: 4px;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
 @media (max-width: 400px) {
     body {
         padding: 10px;
