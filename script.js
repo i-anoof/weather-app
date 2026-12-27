@@ -1,5 +1,6 @@
 let currentUnit = "C";
 let lastWeather = null;
+let suggestTimer = null;
 
 function toFahrenheit(celsius) {
   return celsius * 9 / 5 + 32
@@ -19,6 +20,7 @@ const result = document.querySelector("#result");
 const unitToggle = document.querySelector("#unit-toggle");
 const forecast = document.querySelector("#forecast");
 const forecastSection = document.querySelector("#forecast-section");
+const suggestion = document.querySelector("#city-suggestions");
 
 const placeEl = document.querySelector("#place");
 const tempEl = document.querySelector("#temperature");
@@ -83,6 +85,13 @@ async function getWeather(city) {
 
 }
 
+async function fetchSuggestions(text) {
+    const suggestUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(text)}&count=6`;
+    const suggestRespone = await fetch(suggestUrl);
+    const suggestData = await suggestRespone.json();
+    return suggestData.results || [];
+}
+
 function showWeather() {
   if (lastWeather === null) {
     return;
@@ -114,6 +123,26 @@ function showWeather() {
 
 }
 
+function showSuggestions(cities) {
+  suggestion.innerHTML="";
+  const seen = new Set();
+
+
+  cities.forEach (function (city) {
+    label = [city.name, city.admin1, city.country].filter(Boolean).join(", ");
+
+    if (seen.has(label)) {
+      return;
+    }
+    seen.add(label);
+
+    const option = document.createElement("option");
+    option.value = city.name;
+    option.label = label;
+    suggestion.appendChild(option);
+  });
+}
+
 async function searchCity(city) {
    statusText.textContent = "Loading...";
    result.classList.add("hidden");
@@ -135,6 +164,29 @@ async function searchCity(city) {
      }
    }
 }
+
+cityInput.addEventListener("input", function () {
+  const text = cityInput.value.trim();
+
+  clearTimeout(suggestTimer);
+
+  if (text.length < 3) {
+    suggestion.innerHTML="";
+    return;
+  }
+
+  suggestTimer = setTimeout(async function () {
+    try {
+      const cities = await fetchSuggestions(text);
+
+      if (cityInput.value.trim() === text){
+        showSuggestions(cities);
+      } 
+    } catch (error) {
+      suggestion.innerHTML = "";
+    }
+  }, 300);
+})
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();

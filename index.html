@@ -17,7 +17,8 @@
         <h1>Weather</h1>
 
         <form id="weather-form">
-            <input type="text" id="city-input" placeholder="Enter a city..." required>
+            <input type="text" id="city-input" list="city-suggestions" placeholder="Enter a city..." autocomplete="off" required>
+            <datalist id="city-suggestions"></datalist>
             <button type="submit">Search</button>
         </form>
 
